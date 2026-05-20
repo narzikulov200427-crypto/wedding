@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saidbek & Karina — To'y taklifi · 27.07.2027</title>
+  <meta property="og:title" content="Saidbek & Karina — To'y taklifi" />
+  <meta property="og:description" content="27 iyul 2027 · Restaurant Yakkasaray · Toshkent" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9906b;
+      --gold-dark: #b07850;
+      --gold-light: rgba(201,144,107,0.15);
+      --text: #3a2e28;
+      --text-muted: #a07860;
+      --text-dark: #2e1f14;
+      --bg: #fdf6f0;
+      --card-bg: rgba(255,255,255,0.7);
+      --border: rgba(201,144,107,0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(160deg, #fdf6f0 0%, #fef9f5 50%, #f9f0ea 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── PETALS ── */
+    #petals { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .petal { position: absolute; font-size: 16px; opacity: 0; animation: petalFall linear infinite; }
+    @keyframes petalFall {
+      0%   { opacity: 0; transform: translateY(-30px) rotate(0deg); }
+      8%   { opacity: 0.55; }
+      92%  { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(110vh) rotate(420deg); }
+    }
+
+    /* ── LAYOUT ── */
+    .page { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; padding: 0 16px; }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 72px 20px 48px;
+      animation: fadeDown 1s ease both;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 0.5px solid var(--border);
+      border-radius: 30px;
+      padding: 6px 20px;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+    .hero-names {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 12vw, 80px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--text-dark);
+    }
+    .hero-names em { font-style: italic; color: var(--gold); }
+    .hero-amp {
+      display: block;
+      font-size: clamp(30px, 7vw, 44px);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold);
+      margin: 8px 0;
+    }
+    .hero-date {
+      margin-top: 28px;
+      font-size: 16px;
+      letter-spacing: 8px;
+      color: var(--gold-dark);
+      font-weight: 300;
+    }
+    .hero-tagline {
+      margin-top: 18px;
+      font-size: 18px;
+      color: #7a5c45;
+      font-style: italic;
+      line-height: 1.6;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-heart {
+      display: inline-block;
+      margin-top: 28px;
+      font-size: 26px;
+      color: var(--gold);
+      animation: heartbeat 2.4s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      25%      { transform: scale(1.2); }
+      45%      { transform: scale(0.93); }
+      65%      { transform: scale(1.14); }
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      text-align: center;
+      padding: 12px 0;
+      color: var(--gold);
+      font-size: 18px;
+      letter-spacing: 10px;
+      opacity: 0.65;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      padding: 28px 0;
+      animation: fadeUp 0.8s ease both;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--text-dark);
+      text-align: center;
+      margin-bottom: 5px;
+    }
+    .section-label {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      font-weight: 300;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card-bg);
+      border: 0.5px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    .cd-box {
+      background: rgba(255,255,255,0.75);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 8px;
+    }
+    .cd-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+    .cd-lbl {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 7px;
+      display: block;
+    }
+
+    /* ── INVITE TEXT ── */
+    .invite-text {
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.95;
+      color: #4a3828;
+      font-style: italic;
+    }
+
+    /* ── INFO ROWS ── */
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 0.5px solid rgba(201,144,107,0.18);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-icon { font-size: 26px; min-width: 36px; text-align: center; }
+    .info-main { font-size: 17px; color: var(--text-dark); font-weight: 400; }
+    .info-sub  { font-size: 13px; color: var(--text-muted); margin-top: 2px; font-style: italic; }
+
+    /* ── MAP BUTTON ── */
+    .map-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 28px;
+      background: transparent;
+      border: 1px solid rgba(201,144,107,0.55);
+      border-radius: 30px;
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: 'Cormorant Garamond', serif;
+      text-decoration: none;
+      transition: background 0.25s;
+    }
+    .map-btn:hover { background: var(--gold-light); }
+
+    /* ── RSVP ── */
+    .rsvp-form { display: flex; flex-direction: column; gap: 12px; }
+    .rsvp-form input,
+    .rsvp-form select {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.85);
+      border: 0.5px solid rgba(201,144,107,0.4);
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .rsvp-form input:focus,
+    .rsvp-form select:focus { border-color: var(--gold); }
+    .rsvp-btn {
+      padding: 14px;
+      background: var(--gold);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 17px;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.15s;
+    }
+    .rsvp-btn:hover  { background: var(--gold-dark); }
+    .rsvp-btn:active { transform: scale(0.98); }
+
+    .rsvp-success { display: none; text-align: center; padding: 24px 12px; }
+    .rsvp-success .success-icon { font-size: 44px; color: var(--gold); }
+    .rsvp-success h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin-top: 12px;
+      color: var(--text-dark);
+    }
+    .rsvp-success p { color: var(--text-muted); font-style: italic; margin-top: 8px; font-size: 16px; }
+
+    /* ── CONTACT ── */
+    .tg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 30px;
+      background: var(--gold-light);
+      border: 1px solid rgba(201,144,107,0.4);
+      border-radius: 30px;
+      color: var(--gold);
+      font-size: 17px;
+      font-family: 'Cormorant Garamond', serif;
+      text-decoration: none;
+      transition: background 0.22s;
+    }
+    .tg-btn:hover { background: rgba(201,144,107,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 52px 20px 64px;
+    }
+    .footer-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--gold);
+    }
+    .footer-names {
+      margin-top: 16px;
+      font-size: 12px;
+      letter-spacing: 7px;
+      color: var(--gold);
+      opacity: 0.65;
+    }
+    .footer-date {
+      margin-top: 10px;
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: var(--text-muted);
+      opacity: 0.55;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 480px) {
+      .cd-num { font-size: 28px; }
+      .card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div id="petals"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">To'y taklif nomasi</div>
+    <div class="hero-names">
+      <em>Saidbek</em>
+      <span class="hero-amp">&amp;</span>
+      <em>Karina</em>
+    </div>
+    <div class="hero-date">27 · 07 · 2027</div>
+    <p class="hero-tagline">Kim ham o'ylabdi deysiz, bu ikki kalbning birlashishini…</p>
+    <div class="hero-heart">❤</div>
+  </div>
+
+  <div class="divider">— ✦ —</div>
+
+  <!-- COUNTDOWN -->
+  <div class="section">
+    <p class="section-label">To'ygacha qoldi</p>
+    <div class="countdown-grid">
+      <div class="cd-box"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">Kun</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">Soat</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">Daqiqa</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl">Soniya</span></div>
+    </div>
+  </div>
+
+  <div class="divider">— ✦ —</div>
+
+  <!-- INVITE TEXT -->
+  <div class="section">
+    <h2 class="section-title">Aziz mehmonlar!</h2>
+    <p class="section-label">Taklif xati</p>
+    <div class="card">
+      <p class="invite-text">
+        Sizni hayotimizning eng muhim va unutilmas kuni —
+        to'yimizga taklif etishdan cheksiz xursandmiz.<br><br>
+        Siz bilan bu baxtli lahzalarni baham ko'rish bizga juda qimmatli.
+        Keling va bu sehrli tunni birga nishonlaylik!
+      </p>
+    </div>
+  </div>
+
+  <div class="divider">— ✦ —</div>
+
+  <!-- EVENT DETAILS -->
+  <div class="section">
+    <h2 class="section-title">Tadbir tafsilotlari</h2>
+    <p class="section-label">Sana, vaqt va joy</p>
+    <div class="card">
+      <div class="info-row">
+        <div class="info-icon">📅</div>
+        <div>
+          <div class="info-main">27 iyul, 2027-yil</div>
+          <div class="info-sub">Shanba kuni</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">⏰</div>
+        <div>
+          <div class="info-main">Soat 19:00</div>
+          <div class="info-sub">Bayram kechasi boshlanishi</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-main">Restaurant Yakkasaray</div>
+          <div class="info-sub">Asosiy zal · Toshkent</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <a class="map-btn" href="https://maps.google.com/?q=Yakkasaray+restaurant+Tashkent" target="_blank" rel="noopener">
+        Xaritada ko'rish ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="divider">— ✦ —</div>
+
+  <!-- RSVP -->
+  <div class="section">
+    <h2 class="section-title">Tashrif tasdiqlash</h2>
+    <p class="section-label">Mavjudligingizni tasdiqlang</p>
+    <div class="card">
+      <div id="rsvp-wrap">
+        <div class="rsvp-form">
+          <input type="text" id="rsvp-name" placeholder="Ismingiz" autocomplete="name" />
+          <select id="rsvp-attend">
+            <option value="">Javobingizni tanlang</option>
+            <option value="yes">✓ Ha, kelaman</option>
+            <option value="no">✗ Kela olmayman</option>
+          </select>
+          <input type="number" id="rsvp-count" placeholder="Necha kishi (jami)" min="1" max="10" />
+          <button class="rsvp-btn" onclick="submitRSVP()">Tasdiqlash ✦</button>
+        </div>
+      </div>
+      <div class="rsvp-success" id="rsvp-ok">
+        <div class="success-icon">✦</div>
+        <h3>Rahmat!</h3>
+        <p>Javobingiz qabul qilindi.<br>To'yda ko'rishguncha!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">— ✦ —</div>
+
+  <!-- CONTACT -->
+  <div class="section">
+    <h2 class="section-title">Bog'lanish</h2>
+    <p class="section-label">Savollar uchun</p>
+    <div class="card" style="text-align:center;">
+      <p style="font-style:italic;color:#7a5c45;font-size:17px;margin-bottom:16px;">
+        Savollaringiz bo'lsa, biz bilan bog'laning:
+      </p>
+      <a class="tg-btn" href="https://t.me/tremaine_vx" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Telegram orqali yozish
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-quote">To'yimizda ko'rishguncha!</p>
+    <div class="hero-heart" style="font-size:24px;display:block;margin-top:14px;">❤</div>
+    <p class="footer-names">S A I D B E K &nbsp;·&nbsp; K A R I N A</p>
+    <p class="footer-date">27 · 07 · 2027</p>
+  </footer>
+
+</div><!-- /page -->
+
+<script>
+  /* Countdown */
+  function tick() {
+    var target = new Date('2027-07-27T19:00:00');
+    var now    = new Date();
+    var diff   = target - now;
+    if (diff < 0) diff = 0;
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000)  / 60000);
+    var s = Math.floor((diff % 60000)    / 1000);
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* RSVP */
+  function submitRSVP() {
+    var name   = document.getElementById('rsvp-name').value.trim();
+    var attend = document.getElementById('rsvp-attend').value;
+    if (!name || !attend) {
+      alert('Iltimos, ism va javobingizni kiriting.');
+      return;
+    }
+    document.getElementById('rsvp-wrap').style.display = 'none';
+    document.getElementById('rsvp-ok').style.display   = 'block';
+  }
+
+  /* Petals */
+  (function() {
+    var c = document.getElementById('petals');
+    var emojis = ['🌸','✿','🌺','❀','🌷'];
+    for (var i = 0; i < 14; i++) {
+      var p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = emojis[i % emojis.length];
+      p.style.left = (Math.random() * 100) + '%';
+      var dur   = (7 + Math.random() * 8).toFixed(1);
+      var delay = (Math.random() * 10).toFixed(1);
+      p.style.animation = 'petalFall ' + dur + 's linear ' + delay + 's infinite';
+      c.appendChild(p);
+    }
+  })();
+</script>
+</body>
+</html>
